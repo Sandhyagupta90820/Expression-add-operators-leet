@@ -1,0 +1,25 @@
+class Solution:
+    def addOperators(self, num, target):
+        res = []
+
+        def dfs(index, path, value, prev):
+            if index == len(num):
+                if value == target:
+                    res.append(path)
+                return
+
+            for i in range(index, len(num)):
+                if i > index and num[index] == '0':
+                    break
+                cur = num[index:i + 1]
+                cur_val = int(cur)
+
+                if index == 0:
+                    dfs(i + 1, cur, cur_val, cur_val)
+                else:
+                    dfs(i + 1, path + "+" + cur, value + cur_val, cur_val)
+                    dfs(i + 1, path + "-" + cur, value - cur_val, -cur_val)
+                    dfs(i + 1, path + "*" + cur, value - prev + prev * cur_val, prev * cur_val)
+
+        dfs(0, "", 0, 0)
+        return res
